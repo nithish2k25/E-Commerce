@@ -1,0 +1,2 @@
+const r=require('express').Router();const c=require('../controllers/productController');const {protect,admin}=require('../middleware/auth');
+r.get('/products',c.getProducts);r.get('/product/:id',c.getSingleProduct);r.post('/admin/product',protect,admin,c.createProduct);r.put('/admin/product/:id',protect,admin,c.updateProduct);r.delete('/admin/product/:id',protect,admin,c.deleteProduct);module.exports=r;
